@@ -1,0 +1,3 @@
+-- Initial data for FinManager
+-- Note: Default categories are seeded programmatically in CategoryService.initDefaultCategories()
+-- This file is empty - data initialization happens via ApplicationRunner

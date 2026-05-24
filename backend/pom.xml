@@ -16,6 +16,7 @@
     <version>1.0.0</version>
     <name>FinManager Backend</name>
     <description>Production-quality fintech platform backend</description>
+    <packaging>jar</packaging>
 
     <properties>
         <java.version>17</java.version>
