@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(0, 212, 170, 0.05) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-light;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-md border border-border/50 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-primary/30 hover:shadow-card-hover;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-primary text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 hover:opacity-90 hover:shadow-glow-primary
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-2 text-text-primary font-semibold px-6 py-3 rounded-xl
+           border border-border transition-all duration-200 hover:border-primary/50
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply bg-surface-2 border border-border rounded-xl px-4 py-3 text-text-primary
+           placeholder-text-muted focus:outline-none focus:border-primary/50
+           focus:ring-2 focus:ring-primary/20 transition-all duration-200 w-full;
+  }
+
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary
+           transition-all duration-200 hover:bg-primary/10 hover:text-primary
+           cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-primary/15 text-primary;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .positive-value {
+    @apply text-teal font-semibold;
+  }
+
+  .negative-value {
+    @apply text-accent font-semibold;
+  }
+
+  .badge-success {
+    @apply bg-teal/20 text-teal text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  .badge-error {
+    @apply bg-accent/20 text-accent text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  .badge-warning {
+    @apply bg-warning/20 text-warning text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+
+  .badge-info {
+    @apply bg-primary/20 text-primary text-xs font-medium px-2 py-0.5 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
