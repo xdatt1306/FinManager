@@ -72,9 +72,20 @@ public class AnalyticsService {
         java.time.LocalDate endOfYear = java.time.LocalDate.of(year, 12, 31);
         List<Object[]> categoryData = transactionRepository.findSpendingByCategory(userId, startOfYear, endOfYear);
 
-        Map<String, BigDecimal> categoryBreakdown = new java.util.LinkedHashMap<>();
+        BigDecimal catTotal = categoryData.stream()
+                .map(r -> (BigDecimal) r[1])
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        List<AnalyticsResponse.CategorySpending> categoryBreakdown = new ArrayList<>();
         for (Object[] row : categoryData) {
-            categoryBreakdown.put((String) row[0], (BigDecimal) row[1]);
+            BigDecimal amt = (BigDecimal) row[1];
+            double pct = catTotal.compareTo(BigDecimal.ZERO) == 0 ? 0.0
+                    : amt.divide(catTotal, 4, java.math.RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100)).doubleValue();
+            categoryBreakdown.add(AnalyticsResponse.CategorySpending.builder()
+                    .categoryName((String) row[0])
+                    .amount(amt)
+                    .percentage(pct)
+                    .build());
         }
 
         return AnalyticsResponse.builder()

@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @Data
 @Builder
@@ -15,12 +14,12 @@ import java.util.Map;
 @AllArgsConstructor
 public class AnalyticsResponse {
 
-    private int year;
     private List<MonthlyData> monthlyTrend;
-    private Map<String, BigDecimal> categoryBreakdown;
-    private BigDecimal totalIncome;
-    private BigDecimal totalExpenses;
-    private BigDecimal netSavings;
+    private List<CategorySpending> categoryBreakdown;
+    private int year;
+    private java.math.BigDecimal totalIncome;
+    private java.math.BigDecimal totalExpenses;
+    private java.math.BigDecimal netSavings;
 
     @Data
     @Builder
@@ -32,5 +31,16 @@ public class AnalyticsResponse {
         private BigDecimal income;
         private BigDecimal expenses;
         private BigDecimal net;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CategorySpending {
+        private String categoryName;
+        private String categoryColor;
+        private BigDecimal amount;
+        private double percentage;
     }
 }

@@ -2,7 +2,6 @@ package com.finmanager.service;
 
 import com.finmanager.dto.response.BudgetResponse;
 import com.finmanager.dto.response.DashboardResponse;
-import com.finmanager.dto.response.SavingsGoalResponse;
 import com.finmanager.dto.response.TransactionResponse;
 import com.finmanager.entity.Transaction.TransactionType;
 import com.finmanager.entity.User;
@@ -18,9 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,7 +31,6 @@ public class DashboardService {
     private final SavingsGoalRepository savingsGoalRepository;
     private final TransactionService transactionService;
     private final BudgetService budgetService;
-    private final SavingsGoalService savingsGoalService;
 
     @Transactional(readOnly = true)
     public DashboardResponse getDashboard(String email, int month, int year) {
@@ -72,14 +68,22 @@ public class DashboardService {
                 .map(transactionService::mapToResponse)
                 .collect(Collectors.toList());
 
-        // Spending by category for current month
+        // Spending by category for current month → List<CategorySpending>
         List<Object[]> spendingData = transactionRepository.findSpendingByCategory(
                 userId, startOfMonth, endOfMonth);
-        Map<String, BigDecimal> spendingByCategory = new LinkedHashMap<>();
+        BigDecimal spendingTotal = spendingData.stream()
+                .map(r -> (BigDecimal) r[1]).reduce(BigDecimal.ZERO, BigDecimal::add);
+        List<DashboardResponse.CategorySpending> spendingByCategory = new java.util.ArrayList<>();
         for (Object[] row : spendingData) {
-            String categoryName = (String) row[0];
-            BigDecimal amount = (BigDecimal) row[1];
-            spendingByCategory.put(categoryName, amount);
+            BigDecimal amt = (BigDecimal) row[1];
+            double pct = spendingTotal.compareTo(BigDecimal.ZERO) == 0 ? 0.0
+                    : amt.divide(spendingTotal, 4, java.math.RoundingMode.HALF_UP)
+                            .multiply(BigDecimal.valueOf(100)).doubleValue();
+            spendingByCategory.add(DashboardResponse.CategorySpending.builder()
+                    .categoryName((String) row[0])
+                    .amount(amt)
+                    .percentage(pct)
+                    .build());
         }
 
         // Budget summary for current month
@@ -87,13 +91,6 @@ public class DashboardService {
                 .findByUserIdAndMonthAndYear(userId, month, year)
                 .stream()
                 .map(budgetService::mapToResponse)
-                .collect(Collectors.toList());
-
-        // Savings goals
-        List<SavingsGoalResponse> savingsGoals = savingsGoalRepository
-                .findByUserIdAndIsCompleted(userId, false)
-                .stream()
-                .map(savingsGoalService::mapToResponse)
                 .collect(Collectors.toList());
 
         return DashboardResponse.builder()
@@ -105,8 +102,7 @@ public class DashboardService {
                 .year(year)
                 .recentTransactions(recentTransactions)
                 .spendingByCategory(spendingByCategory)
-                .budgetSummary(budgetSummary)
-                .savingsGoals(savingsGoals)
+                .budgets(budgetSummary)
                 .build();
     }
 

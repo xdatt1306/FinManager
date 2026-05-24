@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 @Data
 @Builder
@@ -19,11 +18,21 @@ public class DashboardResponse {
     private BigDecimal monthlyIncome;
     private BigDecimal monthlyExpenses;
     private BigDecimal totalSavings;
+    private List<TransactionResponse> recentTransactions;
+    private List<CategorySpending> spendingByCategory;
+    private List<BudgetResponse> budgets;
+    private List<MarketPriceResponse> topMarketPrices;
     private int month;
     private int year;
 
-    private List<TransactionResponse> recentTransactions;
-    private Map<String, BigDecimal> spendingByCategory;
-    private List<BudgetResponse> budgetSummary;
-    private List<SavingsGoalResponse> savingsGoals;
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CategorySpending {
+        private String categoryName;
+        private String categoryColor;
+        private BigDecimal amount;
+        private double percentage;
+    }
 }

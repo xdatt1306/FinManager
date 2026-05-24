@@ -1,6 +1,5 @@
 package com.finmanager.service;
 
-import com.finmanager.dto.request.UpdateProfileRequest;
 import com.finmanager.dto.response.CategoryResponse;
 import com.finmanager.entity.Category;
 import com.finmanager.entity.Category.CategoryType;
